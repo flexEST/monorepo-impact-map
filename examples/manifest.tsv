@@ -1,0 +1,21 @@
+# kind	package or path	value
+package	schemas	libs/contracts
+package	inventory	services/inventory
+package	web	apps/store
+package	native	apps/store/native
+package	studio	apps/storefront
+package	metrics	services/metrics
+depends	inventory	schemas
+depends	web	inventory
+depends	native	schemas
+check	schemas	contract:test
+check	inventory	inventory:test
+check	web	web:test
+check	native	native:test
+check	studio	studio:test
+check	metrics	metrics:test
+check	web	frontend:lint
+check	native	frontend:lint
+check	studio	frontend:lint
+global-file	pnpm-lock.yaml
+global-dir	.github/workflows
